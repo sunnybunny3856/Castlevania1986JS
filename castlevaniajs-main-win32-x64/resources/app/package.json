@@ -1,0 +1,15 @@
+{
+  "name": "castlevaniajs-main",
+  "version": "1.0.0",
+  "description": "Castlevania JavaScript Game",
+  "main": "main (2).js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
+  "devDependencies": {
+    "electron": "^36.0.1"
+  }
+}

@@ -1,0 +1,61 @@
+
+@font-face {
+	font-family: 'alagard';
+	src: url('../assets/Font/alagard.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+*, *::before, *::after {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	-ms-box-sizing: border-box;
+	box-sizing: border-box;
+}
+body, html {
+	overflow-y: hidden;  
+	overflow-x: hidden;
+	background-color: black;
+	font-family: 'alagard', sans-serif;
+	user-select: none;
+}
+
+/* Pause Button Style */
+#pauseButton {
+    position: fixed !important;
+    top: 10px !important;
+    right: 20px !important;
+    background-color: rgb(192, 98, 40) !important;
+    color: white !important;
+    border: 2px solid white !important;
+    border-radius: 5px !important;
+    padding: 10px 15px !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    z-index: 10000 !important;
+    font-family: 'Arial', sans-serif !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+}
+
+#pauseButton:hover {
+    background-color: rgb(220, 120, 60) !important;
+    transform: scale(1.05) !important;
+}
+
+#pauseOverlay {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    color: white !important;
+    padding: 20px 30px !important;
+    border-radius: 10px !important;
+    font-size: 32px !important;
+    font-weight: bold !important;
+    z-index: 9999 !important;
+    font-family: 'Arial', sans-serif !important;
+    display: none;
+    border: 3px solid rgb(192, 98, 40) !important;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3) !important;
+}

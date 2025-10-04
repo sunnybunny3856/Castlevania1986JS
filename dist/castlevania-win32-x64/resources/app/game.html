@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"/><meta http-equiv="X-UA-Compatible" content="IE-edge">
+	<meta name="viewport" content="width=device-width, user-scalable=no">
+	<title>Castlevania</title>
+	<link rel="stylesheet" type="text/css" href="./style/game_style.css">
+	<link rel="shortcut icon" href="./assets/HUD/weapon_icon.png">
+	<style>
+		#pauseButton {
+			position: fixed;
+			top: 10px;
+			right: 80px;
+			background-color: rgba(0, 0, 0, 0.7);
+			color: white;
+			border: 2px solid white;
+			border-radius: 5px;
+			padding: 10px 15px;
+			font-size: 18px;
+			font-weight: bold;
+			cursor: pointer;
+			z-index: 1000;
+			font-family: Arial, sans-serif;
+		}
+		#pauseButton:hover {
+			background-color: rgba(50, 50, 50, 0.8);
+		}
+		#pauseOverlay {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background-color: rgba(0, 0, 0, 0.7);
+			color: white;
+			padding: 20px;
+			border-radius: 10px;
+			font-size: 24px;
+			z-index: 999;
+			font-family: Arial, sans-serif;
+			display: none;
+		}
+		/* Audio start overlay */
+		#audioStartOverlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0, 0, 0, 0.7);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			z-index: 9999;
+		}
+		#audioStartButton {
+			padding: 15px 30px;
+			font-size: 24px;
+			background-color: #800000;
+			color: white;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+			font-family: Arial, sans-serif;
+			font-weight: bold;
+			box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+		}
+		#audioStartButton:hover {
+			background-color: #a00000;
+			transform: scale(1.05);
+		}
+	</style>
+</head>
+<body>
+	<canvas></canvas>
+	<button id="pauseButton" title="Pause Game (P or Enter)">PAUSE</button>
+	<div id="pauseOverlay">GAME PAUSED</div>
+	
+	<!-- Audio start overlay -->
+	<div id="audioStartOverlay">
+		<button id="audioStartButton">CLICK TO START GAME</button>
+	</div>
+</body>
+<script type="text/javascript" src="./js/game/setup.js"></script>
+<!-- Zone Data - Must be loaded before main.js -->
+<script type="text/javascript" src="./js/game/zone_data.js"></script>
+<!-- Pause Button -->
+<script type="text/javascript" src="./js/game/pause_button.js"></script>
+<!-- Tutorial Controls -->
+<script type="text/javascript" src="./js/ui/tutorial.js"></script>
+<!-- Level Messages -->
+<script type="text/javascript" src="./js/ui/level_messages.js"></script>
+<!-- Sound Files -->
+<script type="text/javascript" src="./js/sound/sound.js"></script>
+<script type="text/javascript" src="./js/sound/music.js"></script>
+<script type="text/javascript" src="./js/sound/sound_effects.js"></script>
+<!-- Start Audio Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const overlay = document.getElementById('audioStartOverlay');
+    const startButton = document.getElementById('audioStartButton');
+    
+    startButton.addEventListener('click', function() {
+        // Hide overlay
+        overlay.style.display = 'none';
+        
+        // Play background music
+        if (typeof gameLvl1Music !== 'undefined' && typeof playMusic === 'function') {
+            playMusic(gameLvl1Music);
+            // Set the level display for correct music resumption
+            window.levelDisplay = "01";
+        }
+        
+        // Create an audio context to unlock audio on all browsers
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Play a silent sound to unlock audio on iOS
+        const silentSound = audioContext.createBuffer(1, 1, 22050);
+        const source = audioContext.createBufferSource();
+        source.buffer = silentSound;
+        source.connect(audioContext.destination);
+        source.start(0);
+    });
+});
+</script>
+<!-- Start Music Playback -->
+<script>
+// Play music when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Try playing music immediately
+    if (typeof gameLvl1Music !== 'undefined' && typeof playMusic === 'function') {
+        playMusic(gameLvl1Music);
+    }
+    
+    // Modern browsers require user interaction to play audio
+    // Add click event listener as a fallback
+    document.addEventListener('click', function startMusicOnClick() {
+        if (typeof gameLvl1Music !== 'undefined' && typeof playMusic === 'function') {
+            playMusic(gameLvl1Music);
+            // Set the level display for correct music resumption
+            window.levelDisplay = "01";
+        }
+        // Only need to handle the first click
+        document.removeEventListener('click', startMusicOnClick);
+    }, { once: true });
+});
+</script>
+</html>
